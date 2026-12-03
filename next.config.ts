@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
+const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
+
 const nextConfig: NextConfig = {
+  productionBrowserSourceMaps: handoffSourceMaps,
   poweredByHeader: false,
   distDir: process.env.NEXT_DEV_OUTPUT_DIR || ".next",
   async headers() {
@@ -25,6 +28,9 @@ const nextConfig: NextConfig = {
 
 const uploadSourceMaps = process.env.REQUIRE_SOURCE_MAPS === "true";
 const release = process.env.VERCEL_GIT_COMMIT_SHA;
+if (handoffSourceMaps && (!process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
+  throw new Error("Missing public Sentry DSN or release for encrypted source-map handoff");
+}
 if (uploadSourceMaps && (!process.env.SENTRY_AUTH_TOKEN || !process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
   throw new Error("Missing Sentry build token, public DSN, or release commit");
 }
