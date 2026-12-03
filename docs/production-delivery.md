@@ -42,3 +42,7 @@ The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explici
 The server-side Neon HTTPS client prefers hybrid `X25519MLKEM768` key
 exchange and allows `X25519` fallback. Certificate and hostname verification
 remain enabled. This preference applies to Neon database URLs.
+
+## Sentry release monitoring
+
+The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config. The shared workflow seals browser source maps, then uploads them to `tsilva/paperclean` under the exact deployment commit using the trusted Production job. Promotion requires Sentry to confirm the upload. The app build and Vercel runtime never receive the upload key.
