@@ -36,3 +36,9 @@ confirmation remain in their existing authenticated flow.
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
 
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
+
+## Neon transport
+
+The server-side Neon HTTPS client prefers hybrid `X25519MLKEM768` key
+exchange and allows `X25519` fallback. Certificate and hostname verification
+remain enabled. This preference applies to Neon database URLs.

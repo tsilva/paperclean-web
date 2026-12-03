@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import {
   ArrowsLeftRight,
   CheckCircle,
@@ -17,16 +16,12 @@ import { SiteHeader } from "@/components/site-header";
 import { UploadCard } from "@/components/upload-card";
 import { WalletButton } from "@/components/wallet-button";
 import { currentAccount } from "@/lib/auth";
-import { probeNeonTls } from "@/lib/db";
 import { featureFlags } from "@/lib/env";
 import { formatUsd } from "@/lib/payments/pricing";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 async function HomeWallet() {
-  if ((await headers()).get("x-neon-tls-test") === "paperclean-hybrid-probe") {
-    await probeNeonTls();
-  }
   const account = await currentAccount();
   const previewMode = !featureFlags.clerk && !featureFlags.database;
   const balanceCents = account?.walletBalanceCents ?? (previewMode ? 840 : 0);
