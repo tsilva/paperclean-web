@@ -36,3 +36,10 @@ confirmation remain in their existing authenticated flow.
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
 
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
+
+## Sentry release monitoring
+
+The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config
+and uploads source maps to `tsilva/paperclean` under the exact deployment commit.
+The shared Sentry workflow reads `SENTRY_AUTH_TOKEN` from GitHub Production
+for the build. Vercel runtime uses the DSN for error reporting.
