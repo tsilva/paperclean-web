@@ -20,9 +20,9 @@ overrides:
   sharp: 0.35.5
   '@next/eslint-plugin-next>fast-glob': npm:tinyglobby@0.2.15
   source-map-js: 1.2.2
-  minimatch@<11.0.8: 11.0.8
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
-  minimatch@>=7.4.0 <11.0.8: 11.0.8
+  minimatch@<11.0.10: 11.0.10
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
+  minimatch@>=7.4.0 <11.0.10: 11.0.10
   ws@>=8.0.0 <8.23.0: 8.23.0
 
 minimumReleaseAgeExclude:
@@ -46,4 +46,4 @@ minimumReleaseAgeExclude:
 
 # Keep legacy ESLint consumers compatible with minimatch's named exports.
 patchedDependencies:
-  minimatch@11.0.8: patches/minimatch@11.0.8.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch
