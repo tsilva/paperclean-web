@@ -15,7 +15,7 @@ from typing import Any, Literal, Self, cast
 import httpx
 from PIL import Image
 
-from paperclean.config import Settings
+from paperclean.config import Settings, gateway_model
 from paperclean.errors import (
     ContentPolicyError,
     CostLimitReached,
@@ -291,7 +291,7 @@ def _retry_after(response: httpx.Response) -> float:
             return 1.0
 
 
-class OpenRouterClient:
+class MeteredModelOperations:
     def __init__(self, settings: Settings, *, transport: httpx.BaseTransport | None = None) -> None:
         self.settings = settings
         self.backend_version: str | None = None
@@ -299,7 +299,7 @@ class OpenRouterClient:
         self._client = httpx.Client(
             base_url=settings.base_url,
             headers={
-                "Authorization": f"Bearer {settings.api_key}",
+                **({"Authorization": f"Bearer {settings.api_key}"} if settings.api_key else {}),
                 "Content-Type": "application/json",
                 "HTTP-Referer": "https://github.com/tsilva/paperclean-cli",
                 "X-Title": "PaperClean",
@@ -325,6 +325,10 @@ class OpenRouterClient:
         paid: bool = False,
         retries: int = 3,
     ) -> dict[str, Any]:
+        if method == "GET":
+            path = "/openrouter/" + path.lstrip("/")
+        elif json_body is not None and "model" in json_body:
+            json_body = {**json_body, "model": gateway_model(str(json_body["model"]))}
         if paid:
             self.costs.before_request()
         for attempt in range(retries):
@@ -423,7 +427,7 @@ class OpenRouterClient:
         images_api: bool,
         predicate: Callable[[frozenset[str], dict[str, Any]], bool],
     ) -> Endpoint:
-        author, slug = _model_parts(model)
+        author, slug = _model_parts(model.removeprefix("openrouter/"))
         prefix = "/images" if images_api else ""
         response = self._request("GET", f"{prefix}/models/{author}/{slug}/endpoints")
         data = response.get("data", response)

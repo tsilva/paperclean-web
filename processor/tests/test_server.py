@@ -22,3 +22,40 @@ def test_page_events_never_allocates_cost_to_fallback() -> None:
 
 def test_safe_filename_strips_paths() -> None:
     assert safe_filename("..%2F..%2Finvoice.pdf") == "invoice.pdf"
+
+
+def test_process_uses_only_gateway_configuration(tmp_path, monkeypatch):
+    import io
+    import json
+    from types import SimpleNamespace
+
+    from paperclean_processor import server
+
+    source = tmp_path / "synthetic.png"
+    source.write_bytes(b"source")
+    output = tmp_path / "result.png"
+    output.write_bytes(b"result")
+    output.with_name("result.png.report.json").write_text(json.dumps({"pages": []}))
+    handler = object.__new__(server.Handler)
+    handler.headers = {
+        "x-paperclean-callback-url": "https://callback.example/process",
+        "x-paperclean-callback-secret": "synthetic-callback",
+        "x-agentbridge-base-url": "https://gateway.example/api/v1",
+    }
+    handler.wfile = io.BytesIO()
+    handler.send_response = lambda *_: None
+    handler.send_header = lambda *_: None
+    handler.end_headers = lambda: None
+    monkeypatch.setenv("OPENROUTER_API_KEY", "upstream-only")
+    monkeypatch.setattr(server, "callback", lambda *_: None)
+
+    def run(command, **options):
+        assert "--backend" not in command
+        assert options["env"]["AGENTBRIDGE_BASE_URL"] == "https://gateway.example/api/v1"
+        assert options["env"]["AGENTBRIDGE_API_KEY"] == ""
+        assert "OPENROUTER_API_KEY" not in options["env"]
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(server.subprocess, "run", run)
+    handler._process(source, "synthetic-job")
+    assert handler.wfile.getvalue() == b"result"

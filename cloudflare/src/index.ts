@@ -19,7 +19,8 @@ interface Env {
   PROCESSOR_VERSION: string;
   JOB_DISPATCH_SECRET: string;
   JOB_CALLBACK_SECRET: string;
-  OPENROUTER_API_KEY: string;
+  AGENTBRIDGE_BASE_URL: string;
+  AGENTBRIDGE_API_KEY?: string;
 }
 
 export class PaperCleanContainer extends Container<Env> {
@@ -97,7 +98,8 @@ async function processMessage(env: Env, message: JobMessage): Promise<void> {
         "x-paperclean-file-name": encodeURIComponent(work.fileName),
         "x-paperclean-callback-url": `${env.CALLBACK_BASE_URL}/api/internal/jobs/${work.id}/events`,
         "x-paperclean-callback-secret": env.JOB_CALLBACK_SECRET,
-        "x-openrouter-api-key": env.OPENROUTER_API_KEY,
+        "x-agentbridge-base-url": env.AGENTBRIDGE_BASE_URL,
+        ...(env.AGENTBRIDGE_API_KEY ? { "x-agentbridge-api-key": env.AGENTBRIDGE_API_KEY } : {}),
       },
       body: source.body,
     }),

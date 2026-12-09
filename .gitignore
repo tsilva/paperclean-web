@@ -22,3 +22,5 @@ processor/src/*.egg-info
 
 /.internal/
 /.runbox.yaml
+/INBOX.md
+/.local/repo-inbox/

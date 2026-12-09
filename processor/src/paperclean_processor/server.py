@@ -46,9 +46,7 @@ def estimate_max_charge_cents(pages: int) -> int:
 
 
 def sign_payload(secret: str, timestamp: str, body: str) -> str:
-    return hmac.new(
-        secret.encode(), f"{timestamp}.{body}".encode(), hashlib.sha256
-    ).hexdigest()
+    return hmac.new(secret.encode(), f"{timestamp}.{body}".encode(), hashlib.sha256).hexdigest()
 
 
 def callback(url: str, secret: str, payload: dict[str, Any]) -> None:
@@ -165,8 +163,13 @@ class Handler(BaseHTTPRequestHandler):
     def _process(self, source: Path, job_id: str) -> None:
         callback_url = self.headers.get("x-paperclean-callback-url") or ""
         callback_secret = self.headers.get("x-paperclean-callback-secret") or ""
-        openrouter_key = self.headers.get("x-openrouter-api-key") or ""
-        if not callback_url.startswith("https://") or not callback_secret or not openrouter_key:
+        gateway_key = self.headers.get("x-agentbridge-api-key") or ""
+        gateway_url = (
+            self.headers.get("x-agentbridge-base-url")
+            or os.environ.get("AGENTBRIDGE_BASE_URL")
+            or ""
+        )
+        if not callback_url.startswith("https://") or not callback_secret or not gateway_url:
             raise ValueError("processor secrets are not configured")
         callback(
             callback_url,
@@ -175,7 +178,9 @@ class Handler(BaseHTTPRequestHandler):
         )
         output = source.with_name(f"result{source.suffix.lower()}")
         environment = os.environ.copy()
-        environment["OPENROUTER_API_KEY"] = openrouter_key
+        environment.pop("OPENROUTER_API_KEY", None)
+        environment["AGENTBRIDGE_API_KEY"] = gateway_key
+        environment["AGENTBRIDGE_BASE_URL"] = gateway_url
         result = subprocess.run(
             [
                 sys.executable,
@@ -184,8 +189,6 @@ class Handler(BaseHTTPRequestHandler):
                 str(source),
                 "--output",
                 str(output),
-                "--backend",
-                "openrouter",
                 "--jobs",
                 "1",
                 "--max-attempts",

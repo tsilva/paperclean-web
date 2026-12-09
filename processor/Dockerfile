@@ -11,7 +11,6 @@ COPY src ./src
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONPATH="/app/src" \
     PYTHONUNBUFFERED=1 \
-    PAPERCLEAN_BACKEND=openrouter \
     PAPERCLEAN_JOBS=1 \
     PAPERCLEAN_MAX_ATTEMPTS=3
 
