@@ -1,20 +1,20 @@
-name: PaperClean Web checks
-description: Audit dependencies, lint, check types, run tests, and build the web application.
+name: Run repository checks
+description: Run the repository-specific CI commands.
 runs:
   using: composite
   steps:
-    - name: Audit dependencies
-      shell: bash
-      run: pnpm audit --audit-level low
-    - name: Lint
-      shell: bash
-      run: pnpm lint
-    - name: Type-check
-      shell: bash
-      run: pnpm typecheck
-    - name: Run tests
-      shell: bash
-      run: pnpm test
-    - name: Build
-      shell: bash
-      run: pnpm build
+  - run: pnpm audit --audit-level low
+    name: pnpm audit --audit-level low
+    shell: bash -e {0}
+  - run: pnpm lint
+    name: pnpm lint
+    shell: bash -e {0}
+  - run: pnpm typecheck
+    name: pnpm typecheck
+    shell: bash -e {0}
+  - run: pnpm test
+    name: pnpm test
+    shell: bash -e {0}
+  - run: pnpm build
+    name: pnpm build
+    shell: bash -e {0}

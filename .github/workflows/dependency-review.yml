@@ -15,13 +15,6 @@ jobs:
       timeout-minutes: 10
 
   dependency-review:
-    name: Dependency review
-    needs: review-dependencies
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Require successful dependency review
-        env:
-          REVIEW_RESULT: ${{ needs.review-dependencies.result }}
-        run: test "$REVIEW_RESULT" = success
+    uses: tsilva/.github/.github/workflows/locked-dependency-review.yml@d707289f70a531b080a3926afd7ffe6242a2eb38
+    with:
+      timeout-minutes: 10

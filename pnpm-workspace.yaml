@@ -11,19 +11,23 @@ onlyBuiltDependencies:
 
 overrides:
   vite: 8.2.4
-  "miniflare>undici": 7.30.1
-  "undici@>=7 <7.30.1": 7.30.1
-  "fast-uri": "3.1.9"
-  "zod@>=4 <4.6.6": "4.6.6"
-  "eslint-plugin-react-hooks>zod": "4.6.6"
-  "@esbuild-kit/core-utils>esbuild": 0.25.12
+  miniflare>undici: 7.30.1
+  undici@>=7 <7.30.1: 7.30.1
+  fast-uri: 3.1.9
+  zod@>=4 <4.6.6: 4.6.6
+  eslint-plugin-react-hooks>zod: 4.6.6
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
   sharp: 0.35.5
-  "@next/eslint-plugin-next>fast-glob": npm:tinyglobby@0.2.15
+  '@next/eslint-plugin-next>fast-glob': npm:tinyglobby@0.2.15
   source-map-js: 1.2.2
-  "minimatch@<11.0.1": 11.0.1
+  minimatch@<11.0.10: 11.0.10
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
+  minimatch@>=7.4.0 <11.0.10: 11.0.10
+  ws@>=8.0.0 <8.23.0: 8.23.0
 
-# User-approved exceptions for these exact security releases.
 minimumReleaseAgeExclude:
+  # Owner-approved exact security update on 2026-12-02.
+  - cross-spawn@7.1.0
   # Official Next.js v16.4.5 security release. Registry integrity and provenance verified.
   - '@next/env@16.4.5'
   - '@next/eslint-plugin-next@16.4.5'
@@ -42,4 +46,4 @@ minimumReleaseAgeExclude:
 
 # Keep legacy ESLint consumers compatible with minimatch's named exports.
 patchedDependencies:
-  minimatch@11.0.1: patches/minimatch@11.0.1.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch
