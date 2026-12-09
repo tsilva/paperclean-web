@@ -20,7 +20,7 @@ processor/src/*.egg-info
 
 .next-dev-*/
 
-/.internal/
-/.runbox.yaml
+/.tsconfig.vault-local-*.json
 /INBOX.md
 /.local/repo-inbox/
+/.internal/

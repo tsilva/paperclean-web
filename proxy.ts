@@ -11,7 +11,18 @@ const protectedProxy = clerkMiddleware(async (auth, request) => {
 
 const publicProxy = () => NextResponse.next();
 
-export default featureFlags.clerk ? protectedProxy : publicProxy;
+const selectedProxy = featureFlags.clerk ? protectedProxy : publicProxy;
+
+export default function proxy(...args: Parameters<typeof protectedProxy>) {
+  const request = args[0];
+  if (process.env.PAPERCLEAN_LOCAL_VAULT === "1" && (
+    /^\/api\/(stripe|webhooks|internal\/jobs)(\/|$)/.test(request.nextUrl.pathname)
+    || (request.method === "POST" && /^\/api\/jobs(?:\/[^/]+\/confirm)?\/?$/.test(request.nextUrl.pathname))
+  )) {
+    return NextResponse.json({ error: "Conversion, payments and webhooks are disabled in local Vault development" }, { status: 503 });
+  }
+  return selectedProxy(...args);
+}
 
 export const config = {
   matcher: [

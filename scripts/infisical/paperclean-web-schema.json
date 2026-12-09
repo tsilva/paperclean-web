@@ -1,0 +1,8 @@
+{
+  "migrations": {
+    "0000_blue_klaw.sql": {
+      "sha256": "25cb341a744257329a700db724c26318a35945d0d9ec953aef1aedf4dedfb167",
+      "omit_data_statements": []
+    }
+  }
+}

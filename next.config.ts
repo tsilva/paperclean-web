@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.PAPERCLEAN_LOCAL_VAULT === "1"
+    ? { logging: false as const, skipProxyUrlNormalize: true,
+        typescript: { tsconfigPath: process.env.PAPERCLEAN_VAULT_TSCONFIG || "tsconfig.json" } }
+    : {}),
   distDir: process.env.NEXT_DEV_OUTPUT_DIR || ".next",
   async headers() {
     return [

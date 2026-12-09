@@ -45,9 +45,12 @@ describe("dependency security floors", () => {
   });
 
   it("uses patched Undici and rejects header injection", async () => {
-    const undiciEntry = requireFromWorker.resolve("undici");
+    // Follow the consuming packages so this also works with pnpm's isolated layout.
+    const requireFromWrangler = createRequire(requireFromWorker.resolve("wrangler"));
+    const requireFromMiniflare = createRequire(requireFromWrangler.resolve("miniflare"));
+    const undiciEntry = requireFromMiniflare.resolve("undici");
     const { Headers } = await import(pathToFileURL(undiciEntry).href);
-    expect(versionTuple(installedVersion(requireFromWorker, "undici"))).toEqual([
+    expect(versionTuple(installedVersion(requireFromMiniflare, "undici"))).toEqual([
       7, 30, 1,
     ]);
     expect(() => new Headers({ "x-safe": "ok\r\nInjected: true" })).toThrow();

@@ -20,7 +20,7 @@ type Job = {
   pageTotal: number | null;
 };
 
-type Phase = "idle" | "uploading" | "inspecting" | "quote" | "running" | "complete" | "error";
+type Phase = "idle" | "uploading" | "stored" | "inspecting" | "quote" | "running" | "complete" | "error";
 
 const allowedTypes = new Set(["application/pdf", "image/jpeg", "image/png"]);
 
@@ -28,7 +28,7 @@ function sleep(ms: number) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
-export function UploadCard({ liveEnabled }: { liveEnabled: boolean }) {
+export function UploadCard({ liveEnabled, localStorageOnly = false }: { liveEnabled: boolean; localStorageOnly?: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [file, setFile] = useState<File>();
@@ -79,7 +79,7 @@ export function UploadCard({ liveEnabled }: { liveEnabled: boolean }) {
     }
     setFile(selectedFile);
 
-    if (!liveEnabled) {
+    if (!liveEnabled && !localStorageOnly) {
       setPhase("inspecting");
       await sleep(700);
       setJob({ id: "preview-job", status: "awaiting_confirmation", estimatedMaxChargeCents: 72, chargedCents: 0, pageTotal: 1 });
@@ -108,6 +108,10 @@ export function UploadCard({ liveEnabled }: { liveEnabled: boolean }) {
         body: JSON.stringify({ objectKey: presign.objectKey }),
       });
       if (!completeResponse.ok) throw new Error("The uploaded file could not be verified");
+      if (localStorageOnly) {
+        setPhase("stored");
+        return;
+      }
       setPhase("inspecting");
       const createResponse = await fetch("/api/jobs", {
         method: "POST",
@@ -181,6 +185,8 @@ export function UploadCard({ liveEnabled }: { liveEnabled: boolean }) {
           {busy ? "Please wait" : "Choose file"}
         </button>
       </div>
+
+      {phase === "stored" ? <p role="status">Stored and verified on this Mac only. It expires after seven days. No conversion or payment was started.</p> : null}
 
       {phase === "quote" && job ? (
         <div className="modal-backdrop" role="presentation" onMouseDown={reset}>

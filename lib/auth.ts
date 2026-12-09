@@ -51,6 +51,10 @@ export function routeError(error: unknown): Response {
   if (error instanceof ServiceConfigurationError) {
     return Response.json({ error: error.message }, { status: 503 });
   }
-  console.error(error);
+  if (process.env.PAPERCLEAN_LOCAL_VAULT === "1") {
+    console.error("Local service request failed; details withheld");
+  } else {
+    console.error(error);
+  }
   return Response.json({ error: "Unexpected server error" }, { status: 500 });
 }

@@ -1,0 +1,20 @@
+name: PaperClean Web checks
+description: Audit dependencies, lint, check types, run tests, and build the web application.
+runs:
+  using: composite
+  steps:
+    - name: Audit dependencies
+      shell: bash
+      run: pnpm audit --audit-level low
+    - name: Lint
+      shell: bash
+      run: pnpm lint
+    - name: Type-check
+      shell: bash
+      run: pnpm typecheck
+    - name: Run tests
+      shell: bash
+      run: pnpm test
+    - name: Build
+      shell: bash
+      run: pnpm build

@@ -82,9 +82,8 @@ requests. There is no direct OpenRouter endpoint or fallback. Hosted deployments
 must configure a reachable AgentBridge URL instead of the loopback default.
 
 The standalone processor CLI reads optional gateway credentials only from the process
-environment supplied by Infisical. Its non-secret settings use repository `.env`,
-`~/.config/paperclean/.env`, then the process environment. Legacy keyenv manifests,
-global dotenv credentials and relaunch behavior have been removed.
+environment. Its non-secret settings use repository `.env`,
+`~/.config/paperclean/.env`, then the process environment.
 
 Production delivery keeps Vercel secret isolation enabled and distinguishes public configuration from private credentials; see [production delivery](docs/production-delivery.md).
 

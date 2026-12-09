@@ -39,6 +39,7 @@ function WalletPlaceholder() {
 
 export default function HomePage() {
   const liveEnabled = Object.values(featureFlags).every(Boolean);
+  const localStorageOnly = process.env.PAPERCLEAN_LOCAL_VAULT === "1";
 
   return (
     <main className="page-canvas">
@@ -61,7 +62,8 @@ export default function HomePage() {
               We clean the page, verify the content, and return the result. Private job files
               expire automatically after 7 days.
             </p>
-            <UploadCard liveEnabled={liveEnabled} />
+            {localStorageOnly ? <p role="status">Local development: files stay on this Mac. Conversion and payments are disabled.</p> : null}
+            <UploadCard liveEnabled={liveEnabled} localStorageOnly={localStorageOnly} />
             <div className="payment-note" id="how-it-works">
               <Info size={19} weight="regular" />
               <p>
