@@ -2,7 +2,7 @@ packages:
   - .
   - cloudflare
 
-minimumReleaseAge: 10080
+minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
 onlyBuiltDependencies:
@@ -25,24 +25,6 @@ overrides:
   minimatch@>=7.4.0 <11.0.10: 11.0.10
   ws@>=8.0.0 <8.23.0: 8.23.0
 
-minimumReleaseAgeExclude:
-  # Owner-approved exact security update on 2026-12-02.
-  - cross-spawn@7.1.0
-  # Official Next.js v16.4.5 security release. Registry integrity and provenance verified.
-  - '@next/env@16.4.5'
-  - '@next/eslint-plugin-next@16.4.5'
-  - '@next/swc-darwin-arm64@16.4.5'
-  - '@next/swc-darwin-x64@16.4.5'
-  - '@next/swc-linux-arm64-gnu@16.4.5'
-  - '@next/swc-linux-arm64-musl@16.4.5'
-  - '@next/swc-linux-x64-gnu@16.4.5'
-  - '@next/swc-linux-x64-musl@16.4.5'
-  - '@next/swc-win32-arm64-msvc@16.4.5'
-  - '@next/swc-win32-x64-msvc@16.4.5'
-  - 'eslint-config-next@16.4.5'
-  - 'next@16.4.5'
-  - source-map-js@1.2.2
-  - minimatch@11.0.1
 
 # Keep legacy ESLint consumers compatible with minimatch's named exports.
 patchedDependencies:

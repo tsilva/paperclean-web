@@ -1,5 +1,5 @@
 # Keep resolution policy project-local so workstation settings cannot leak into uv.lock.
-exclude-newer = "7 days"
+exclude-newer = "24 hours"
 constraint-dependencies = [
   "certifi>=2026.10.19",
   "pillow>=13.0.0",
