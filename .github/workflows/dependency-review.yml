@@ -15,6 +15,6 @@ jobs:
       timeout-minutes: 10
 
   dependency-review:
-    uses: tsilva/.github/.github/workflows/locked-dependency-review.yml@d707289f70a531b080a3926afd7ffe6242a2eb38
+    uses: tsilva/.github/.github/workflows/locked-dependency-review.yml@178993ff903dc1e6713d8d5422993d81e183e775
     with:
       timeout-minutes: 10
