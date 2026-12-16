@@ -1,5 +1,144 @@
 {
   "version": 1,
+  "productionVariableExceptions": {
+    "prj_stGKNmevpjNfWlCMH8vS1Y3prnFM": {
+      "NEON_PROD_AWS_ACCESS_KEY_ID": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_ENDPOINT_URL_S3": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_REGION": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_SECRET_ACCESS_KEY": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_DATABASE_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_DATABASE_URL_UNPOOLED": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_AI_GATEWAY_BASE_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_AI_GATEWAY_TOKEN": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_AUTH_BASE_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_DATA_API_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_PROJECT_ID": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGDATABASE": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGHOST": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGHOST_UNPOOLED": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGPASSWORD": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGUSER": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_DATABASE": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_HOST": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_PASSWORD": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_PRISMA_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL_NON_POOLING": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL_NO_SSL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_USER": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "NEON_PROD_VITE_NEON_AUTH_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "STRIPE_MCP_KEY": {
+        "type": "secret",
+        "source": "Stripe integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      },
+      "STRIPE_PUBLISHABLE_KEY": {
+        "type": "config",
+        "source": "Stripe integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
+      }
+    }
+  },
   "websites": {
     "paperclean.tsilva.eu": {
       "url": "https://paperclean.tsilva.eu/",
