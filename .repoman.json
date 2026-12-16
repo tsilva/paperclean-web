@@ -127,11 +127,6 @@
         "source": "Neon integration on Vercel",
         "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
       },
-      "STRIPE_MCP_KEY": {
-        "type": "secret",
-        "source": "Stripe integration on Vercel",
-        "ownerApproval": "https://github.com/tsilva/paperclean-web/blob/dca7323f39ce05e80566f0bf7fb4449045ef58d1/docs/production-delivery.md"
-      },
       "STRIPE_PUBLISHABLE_KEY": {
         "type": "config",
         "source": "Stripe integration on Vercel",

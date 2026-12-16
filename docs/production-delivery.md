@@ -89,12 +89,18 @@ delivery. The integration owns only the prefixed aliases below.
 
 ### Stripe
 
-The Stripe integration owns `STRIPE_MCP_KEY` (private) and
-`STRIPE_PUBLISHABLE_KEY` (public). Both bindings currently target Production,
-Preview and Development. The owner approved provider control only.
-The shared scope of the private key remains an open finding. Isolate it
-through the integration or retire its Production target after checking
-consumers. Do not copy it into application code or use it for checkout.
+The owner approved Stripe as the provider of `STRIPE_PUBLISHABLE_KEY`.
+This public key targets Production, Preview and Development. It is the only
+Stripe binding in the Production exception list.
 
-The application uses separate Infisical settings for `STRIPE_SECRET_KEY`,
-`STRIPE_WEBHOOK_SECRET` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`.
+The private `STRIPE_MCP_KEY` is managed by Stripe and restricted to
+Development with owner approval. PaperClean’s application and delivery
+workflows do not use it. After reconnecting Stripe, verify that this key
+still targets Development alone. Treat any Production or Preview binding
+as a scope regression. Changes to Vercel targets apply to new deployments.
+
+Production checkout and webhooks use `STRIPE_SECRET_KEY`,
+`STRIPE_WEBHOOK_SECRET` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` from
+Infisical. The integration also supplies the checkout secret and public
+key for Preview and Development. Preserve these bindings when changing
+MCP access.
