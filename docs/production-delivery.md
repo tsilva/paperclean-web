@@ -1,6 +1,14 @@
 # Production delivery
 
-A successful `CI` completion for a push to `main` triggers `.github/workflows/production-delivery.yml` through `workflow_run`. That workflow is a single call to the shared `production-prebuilt-pipeline.yml`, which runs every stage below. After secret scanning, it calls `production-runtime-sync.yml@main` in public `tsilva/.github`. That entry point calls the trusted workflow at a reviewed full commit SHA. The privileged job checks out only the shared implementation, rechecks the same latest main commit's already successful CI, and syncs its fixed Production allowlist. The separate `production-vercel-prebuilt.yml@main` entry point builds the exact commit, stages its prebuilt artifact on Vercel, verifies that deployment, then promotes it to production. Vercel's automatic Git deployments remain disabled so they cannot race synchronization.
+A successful `CI` run on `main` triggers `.github/workflows/production-delivery.yml`.
+It pins each shared workflow to a reviewed commit. After the exact-commit
+check and secret scan, `production-delivery.yml` runs in sync-only mode.
+It reads `PAPERCLEAN_CONVERSION_ENABLED` from the root of the PaperClean
+Production project in Infisical and delivers it as a private Vercel Secret.
+Keep conversion disabled unless a change is approved. The separately pinned
+`production-sentry-fleet-prebuilt.yml` builds the same commit, verifies the
+staged deployment and promotes it unless staging alone was requested.
+Automatic Vercel Git deployments stay disabled.
 
 Automatic delivery accepts only successful main-push CI from this repository,
 for the same SHA as the delivery run and the current head of `main`. The CI

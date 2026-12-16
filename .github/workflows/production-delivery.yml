@@ -20,19 +20,82 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  production:
-    name: Production
+  checks:
+    name: Verify the exact Production CI run
+    # Every gate reads the caller's own event; reusable workflows inherit it.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.action == 'completed' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_sha == github.sha &&
+        github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+        github.event.workflow_run.repository.id == github.repository_id &&
+        github.event.workflow_run.head_repository.id == github.repository_id))
+    permissions:
+      contents: read
+      actions: read
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@e99fbcdfa44ff4febc756cd51046b5c520e54145
+    with:
+      verify-caller-boundaries: false
+
+  secrets:
+    needs: checks
+    name: Check committed secrets before production delivery
+    permissions:
+      contents: read
+    uses: tsilva/.github/.github/workflows/secret-scanning.yml@e99fbcdfa44ff4febc756cd51046b5c520e54145
+
+  deliver:
+    needs: secrets
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.action == 'completed' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_sha == github.sha &&
+        github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+        github.event.workflow_run.repository.id == github.repository_id &&
+        github.event.workflow_run.head_repository.id == github.repository_id))
     permissions:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-prebuilt-pipeline.yml@main
+    uses: tsilva/.github/.github/workflows/production-delivery.yml@e99fbcdfa44ff4febc756cd51046b5c520e54145
+    with:
+      sync_only: true
+    secrets:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  publish:
+    needs: deliver
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.action == 'completed' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_sha == github.sha &&
+        github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+        github.event.workflow_run.repository.id == github.repository_id &&
+        github.event.workflow_run.head_repository.id == github.repository_id))
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    # Pinned: its Sentry upload job logs in to Infisical with this exact revision.
+    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@c1ffc9df7375af1128910a069a0d1262e138546f
     with:
       project_id: prj_stGKNmevpjNfWlCMH8vS1Y3prnFM
       project_name: paperclean-web
       production_domains: '["paperclean.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_APP_URL","NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY","NEXT_PUBLIC_GA_MEASUREMENT_ID","NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY","NEXT_PUBLIC_SENTRY_DSN"]'
       inject_browser_maps: true
-      stage_prebuilt: ${{ inputs.stage_prebuilt == true }}
+      promote: ${{ !inputs.stage_prebuilt }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
