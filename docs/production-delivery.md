@@ -104,3 +104,16 @@ Production checkout and webhooks use `STRIPE_SECRET_KEY`,
 Infisical. The integration also supplies the checkout secret and public
 key for Preview and Development. Preserve these bindings when changing
 MCP access.
+
+#### Verify a change to the MCP key’s scope
+
+1. Check Vercel’s variable names and targets without decrypting values.
+   Confirm that only Development receives `STRIPE_MCP_KEY` and that the
+   Production delivery allowlist excludes it.
+2. Run Production delivery after the scope change. Verify successful CI
+   for the exact commit on `main` and confirm that the Production hostname
+   points to the new, ready deployment.
+3. Recheck the Production inventory after promotion. Confirm that the MCP
+   key is absent and all three application Stripe settings are present.
+   A rollback to a deployment built before the scope change can restore
+   the previous environment.
