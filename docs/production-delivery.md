@@ -46,3 +46,55 @@ remain enabled. This preference applies to Neon database URLs.
 ## Sentry release monitoring
 
 The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config. The shared workflow seals browser source maps, then uploads them to `tsilva/paperclean` under the exact deployment commit using the trusted Production job. Promotion requires Sentry to confirm the upload. The app build and Vercel runtime never receive the upload key.
+
+## Provider-managed Production bindings
+
+The owner approved the following exceptions for this project's Production
+environment on 2026-12-16. The integration owns provisioning and rotation.
+Keep these bindings outside the Infisical sync. Review any new key or change
+of scope separately. The approval covers only the names listed here.
+
+### Neon
+
+Vercel's Neon integration supplies these Production-only bindings. Treat the
+entire set as private, including connection metadata bundled with credentials.
+The application’s unprefixed database credentials remain under Infisical
+delivery. The integration owns only the prefixed aliases below.
+
+- `NEON_PROD_AWS_ACCESS_KEY_ID`
+- `NEON_PROD_AWS_ENDPOINT_URL_S3`
+- `NEON_PROD_AWS_REGION`
+- `NEON_PROD_AWS_SECRET_ACCESS_KEY`
+- `NEON_PROD_DATABASE_URL`
+- `NEON_PROD_DATABASE_URL_UNPOOLED`
+- `NEON_PROD_NEON_AI_GATEWAY_BASE_URL`
+- `NEON_PROD_NEON_AI_GATEWAY_TOKEN`
+- `NEON_PROD_NEON_AUTH_BASE_URL`
+- `NEON_PROD_NEON_DATA_API_URL`
+- `NEON_PROD_NEON_PROJECT_ID`
+- `NEON_PROD_PGDATABASE`
+- `NEON_PROD_PGHOST`
+- `NEON_PROD_PGHOST_UNPOOLED`
+- `NEON_PROD_PGPASSWORD`
+- `NEON_PROD_PGUSER`
+- `NEON_PROD_POSTGRES_DATABASE`
+- `NEON_PROD_POSTGRES_HOST`
+- `NEON_PROD_POSTGRES_PASSWORD`
+- `NEON_PROD_POSTGRES_PRISMA_URL`
+- `NEON_PROD_POSTGRES_URL`
+- `NEON_PROD_POSTGRES_URL_NON_POOLING`
+- `NEON_PROD_POSTGRES_URL_NO_SSL`
+- `NEON_PROD_POSTGRES_USER`
+- `NEON_PROD_VITE_NEON_AUTH_URL`
+
+### Stripe
+
+The Stripe integration owns `STRIPE_MCP_KEY` (private) and
+`STRIPE_PUBLISHABLE_KEY` (public). Both bindings currently target Production,
+Preview and Development. The owner approved provider control only.
+The shared scope of the private key remains an open finding. Isolate it
+through the integration or retire its Production target after checking
+consumers. Do not copy it into application code or use it for checkout.
+
+The application uses separate Infisical settings for `STRIPE_SECRET_KEY`,
+`STRIPE_WEBHOOK_SECRET` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`.
