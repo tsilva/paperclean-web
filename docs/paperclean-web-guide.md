@@ -31,7 +31,7 @@ pnpm --dir cloudflare typecheck   # check the Cloudflare orchestrator
 (cd processor && PYTHONPATH=src uv run pytest)  # test the processor
 ```
 
-## Notes
+## Processing and storage
 
 The public sitemap lists the homepage and legal page with their canonical URLs.
 
@@ -45,11 +45,12 @@ The processor supports Ruff 0.16 checks. Intentional worker cancellation, malfor
 - Cloudflare Queues dispatch work to ephemeral containers with at most five concurrent processors. Page pixels are sent to the configured OpenRouter models for cleaning and verification.
 - The maximum charge is confirmed before processing. Only pages that pass verification are billed; failed or original-fallback pages cost nothing.
 - Full local processor checks also require Python 3.13 or newer and `uv`; run `uv sync --config-file uv.toml --frozen --all-groups` inside `processor/` before the first check.
+- The embedded CLI and deployed processor use only AgentBridge. Configure `AGENTBRIDGE_BASE_URL` with an HTTPS gateway reachable from Cloudflare and optionally `AGENTBRIDGE_API_KEY`. Existing image and review models keep their dollar-cost accounting through the gateway; local Codex selections keep subscription token accounting.
 
 ## Deploy
 
-3. Create the private `paperclean-private` R2 bucket with a seven-day lifecycle, plus the `paperclean-jobs` queue and `paperclean-jobs-dlq`.
-4. Deploy the Cloudflare orchestrator with `pnpm --dir cloudflare deploy`, then configure matching dispatch and callback secrets in Cloudflare and Vercel.
+1. Create the private `paperclean-private` R2 bucket with a seven-day lifecycle, plus the `paperclean-jobs` queue and `paperclean-jobs-dlq`.
+2. Deploy the Cloudflare orchestrator with `pnpm --dir cloudflare deploy`, then configure matching dispatch and callback secrets in Cloudflare and Vercel.
 
 Keep R2 private. Never log signed URLs, uploaded content, prompts, model responses, or document text.
 
@@ -57,8 +58,21 @@ Keep R2 private. Never log signed URLs, uploaded content, prompts, model respons
 
 ![PaperClean Web architecture](../architecture.png)
 
+## AgentBridge routing
+
+Model requests use only AgentBridge. Set `AGENTBRIDGE_BASE_URL` to its API root
+(default `http://127.0.0.1:8082/api/v1`). `AGENTBRIDGE_API_KEY` is an optional
+gateway token. OpenRouter credentials belong to AgentBridge. Existing model
+choices are retained; raw upstream IDs gain `openrouter/` only on outbound
+requests. There is no direct OpenRouter endpoint or fallback. Hosted deployments
+must configure a reachable AgentBridge URL instead of the loopback default.
+
+The standalone processor CLI reads optional gateway credentials only from the process
+environment. Its non-secret settings use repository `.env`,
+`~/.config/paperclean/.env`, then the process environment.
+
+See [production delivery](production-delivery.md) for Vercel secret isolation and the distinction between public configuration and private credentials.
+
 ## License
 
-No license file has been added yet.
-
-Production delivery keeps Vercel secret isolation enabled and distinguishes public configuration from private credentials; see [production delivery](production-delivery.md).
+[MIT License](../LICENSE).
