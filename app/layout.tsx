@@ -16,6 +16,7 @@ const uiInter = localFont({
 });
 
 export const metadata: Metadata = {
+  icons: { icon: "/favicon.ico", apple: "/apple-icon.png" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://paperclean.tsilva.eu"),
   title: { default: "PaperClean — trustworthy document cleanup", template: "%s · PaperClean" },
   description: "Clean photographed documents without silently changing their content.",
