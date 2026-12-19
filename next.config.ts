@@ -4,6 +4,10 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_R2 === "true" ? {
+    assetPrefix: "https://assets-paperclean.tsilva.eu/site-assets/next",
+    deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
+  } : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   poweredByHeader: false,
   ...(process.env.PAPERCLEAN_LOCAL_VAULT === "1"

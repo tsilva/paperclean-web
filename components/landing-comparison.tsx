@@ -27,6 +27,7 @@ export function LandingComparison() {
   const { props: { alt, ...imageProps } } = getImageProps({
     className: "comparison-image",
     src: original,
+    unoptimized: original.src.startsWith("https://assets-paperclean.tsilva.eu/"),
     alt: "The same fictional invoice shown as a stained phone photo and a clean verified scan",
     loading: "eager",
     fetchPriority: "high",

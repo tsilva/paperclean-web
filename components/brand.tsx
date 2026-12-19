@@ -9,6 +9,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       <Image
         className="brand-mark"
         src={brandMark}
+        unoptimized={brandMark.src.startsWith("https://assets-paperclean.tsilva.eu/")}
         alt=""
         width={compact ? 38 : 44}
         height={compact ? 38 : 44}
