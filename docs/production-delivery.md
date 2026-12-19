@@ -125,3 +125,14 @@ MCP access.
    key is absent and all three application Stripe settings are present.
    A rollback to a deployment built before the scope change can restore
    the previous environment.
+
+## Protected delivery through Cloudflare
+
+Keep Vercel Authentication enabled on `paperclean.tsilva.eu`.
+The repository is public, but the deployed app requires Vercel sign-in.
+Set both `Cloudflare-CDN-Cache-Control` and `CDN-Cache-Control` to
+`no-store` on every path in `vercel.json`, including static files.
+
+After deployment or rollback, request `/` and a bundled asset twice without
+cookies or redirect following. Both must redirect to Vercel SSO with
+`Cache-Control: no-store`. Reject a cache hit, a challenge or public content.
