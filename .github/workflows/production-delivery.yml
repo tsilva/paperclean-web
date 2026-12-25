@@ -87,7 +87,7 @@ jobs:
       actions: read
       id-token: write
     # Pinned: its Sentry upload job logs in to Infisical with this exact revision.
-    uses: tsilva/.github/.github/workflows/broker-sentry.yml@986b93c92b9823679890d671d7d0238d17621b0b
+    uses: tsilva/.github/.github/workflows/broker-sentry.yml@1f0d2cb9dfc3910f73a2607d6ccdfaf5d2f6839a
     with:
       project_id: prj_stGKNmevpjNfWlCMH8vS1Y3prnFM
       project_name: paperclean-web
